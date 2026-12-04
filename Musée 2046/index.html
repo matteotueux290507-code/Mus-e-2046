@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Musée 2046 — Découvrez 8 inventions qui façonnent notre quotidien entre 2026 et 2046.">
+  <title>Musée 2046 — Les inventions du futur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Canvas plein écran pour les confettis du Jackpot -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barre de progression de lecture en haut de page -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Décors temporels subtils en arrière-plan -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Barre de navigation Apple épurée avec logo -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#accueil" class="nav-logo" aria-label="Musée 2046 — Accueil">
+        <img src="images/logo.jpg" alt="Logo TEMPO — Musée 2046" class="nav-logo-img">
+        <span>Musée 2046</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#inventions">Les inventions</a>
+        <a href="#salles">Les 4 salles</a>
+        <a href="escape.html">Cyber Escape</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="nav-icon-btn" id="open-jackpot" type="button" aria-label="Ouvrir la machine à sous" title="Machine à sous">
+          🎰
+        </button>
+        <button class="nav-icon-btn" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">
+          ⚙️ <span class="nav-btn-label">Paramètres</span>
+        </button>
+        <button class="nav-theme-btn" id="theme-toggle-btn" type="button" aria-label="Passer en mode sombre">
+          🌙 Mode sombre
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Hero limpide -->
+    <section class="hero" id="accueil">
+      <div class="container hero-inner reveal-on-scroll is-visible">
+        <span class="hero-kicker">Collection 2026 — 2046</span>
+        <h1>Et si vous visitiez<br>les inventions de 2046 ?</h1>
+        <p class="hero-subtitle">
+          Suite à un bug temporel en 2026, un étudiant a fait un saut de vingt ans dans le futur.
+          Voici les 8 inventions concrètes qu'il a ramenées avant que ses souvenirs ne s'effacent.
+        </p>
+        <div class="hero-actions">
+          <a href="#inventions" class="btn-primary">Commencer la visite</a>
+          <a href="#salles" class="btn-secondary">Découvrir les 4 salles ›</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Flèche Chronologique Animée -->
+    <section class="timeline-section" id="inventions">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Parcours chronologique</span>
+          <h2>20 ans d'inventions, de 2026 à 2046</h2>
+          <p>Faites défiler la page pour suivre la flèche du temps et cliquez sur une carte pour ouvrir sa fiche complète.</p>
+        </div>
+
+        <!-- Filtres simples par salle -->
+        <div class="filter-bar" role="tablist" aria-label="Filtrer par salle">
+          <button class="filter-pill active" data-filter="all" type="button">Toutes (8)</button>
+          <button class="filter-pill" data-filter="salle1" type="button">Climat</button>
+          <button class="filter-pill" data-filter="salle2" type="button">Quotidien &amp; Lépine</button>
+          <button class="filter-pill" data-filter="salle3" type="button">Numérique &amp; Accessibilité</button>
+          <button class="filter-pill" data-filter="salle4" type="button">Santé &amp; Espace</button>
+        </div>
+
+        <!-- Barre de mémoire sauvegardée -->
+        <div class="memory-strip" aria-live="polite">
+          <span>Souvenirs sauvegardés : <strong id="memory-count">0 / 8</strong></span>
+          <div class="memory-track">
+            <div class="memory-fill" id="memory-fill"></div>
+          </div>
+        </div>
+
+        <!-- Flèche chronologique verticale -->
+        <div class="arrow-timeline" id="arrow-timeline">
+          <div class="arrow-stem-bg" aria-hidden="true"></div>
+          <div class="arrow-stem-progress" id="arrow-progress" aria-hidden="true"></div>
+
+          <div class="timeline-items" id="timeline-items"></div>
+
+          <!-- Pointe de flèche finale vers 2046 -->
+          <div class="arrow-tip" id="arrow-tip" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M18 4V30M18 30L7 19M18 30L29 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Horizon 2046</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Les 4 Salles -->
+    <section class="rooms-section" id="salles">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">Organisation du musée</span>
+          <h2>Quatre salles thématiques</h2>
+          <p>Cliquez sur une salle pour filtrer directement les inventions correspondantes sur la flèche.</p>
+        </div>
+
+        <div class="rooms-grid">
+          <button class="room-card reveal-on-scroll" type="button" data-room="salle1">
+            <span class="room-badge salle1">Salle 01 · Climat</span>
+            <h3>Climat &amp; Habitat</h3>
+            <p>Des matériaux vivants et des structures végétales pour rafraîchir et réparer nos villes.</p>
+            <span class="room-link">Voir les inventions (2029 – 2041) ›</span>
+          </button>
+
+          <button class="room-card reveal-on-scroll" type="button" data-room="salle2">
+            <span class="room-badge salle2">Salle 02 · Quotidien</span>
+            <h3>Concours Lépine &amp; Objets Utiles</h3>
+            <p>Des inventions ingénieuses qui simplifient les déplacements et les gestes de tous les jours.</p>
+            <span class="room-link">Voir les inventions (2030 – 2036) ›</span>
+          </button>
+
+          <button class="room-card reveal-on-scroll" type="button" data-room="salle3">
+            <span class="room-badge salle3">Salle 03 · Numérique</span>
+            <h3>Numérique Sobre &amp; Accessibilité</h3>
+            <p>Des technologies légères conçues pour inclure chacun et réduire l'empreinte numérique.</p>
+            <span class="room-link">Voir les inventions (2026 – 2034) ›</span>
+          </button>
+
+          <button class="room-card reveal-on-scroll" type="button" data-room="salle4">
+            <span class="room-badge salle4">Salle 04 · Horizons</span>
+            <h3>Santé &amp; Espace</h3>
+            <p>Des avancées médicales et spatiales au service de la vie et de l'énergie propre.</p>
+            <span class="room-link">Voir les inventions (2028 – 2046) ›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Musée 2046 — Les inventions du futur</span>
+      <div class="footer-links">
+        <a class="footer-link-btn" href="escape.html">Cyber Escape</a>
+        <button type="button" class="footer-link-btn" id="open-legal">Mentions légales</button>
+        <span>Nuit de l'Info 2026 · 20ᵉ édition</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Jackpot / Slot Machine -->
+  <div class="modal-backdrop" id="jackpot-modal" role="dialog" aria-modal="true" aria-labelledby="jackpot-title" aria-hidden="true">
+    <div class="modal-card jackpot-card">
+      <button class="modal-close" id="jackpot-close" type="button" aria-label="Fermer la machine à sous">✕</button>
+      <div class="modal-body jackpot-body">
+        <div class="modal-top jackpot-top">
+          <span class="modal-year">Faille temporelle · Bonus</span>
+          <span class="room-badge salle2">🎰 Jackpot 2046</span>
+        </div>
+        <h2 id="jackpot-title">Machine à Sous Temporelle</h2>
+        <p class="modal-desc">Alignez <strong>7 · 7 · 7</strong> pour remporter le prototype exclusif de 2030 : les chaussettes GPS tactiles !</p>
+
+        <div class="slot-machine">
+          <div class="slot-header-banner">★ GRAND PRIX : CHAUSSETTES GPS PODIAGUIDE ★</div>
+          <div class="slot-reels" id="slot-reels">
+            <div class="slot-reel" id="reel-0"><span>7</span></div>
+            <div class="slot-reel" id="reel-1"><span>🧦</span></div>
+            <div class="slot-reel" id="reel-2"><span>🚀</span></div>
+          </div>
+          <p class="slot-status" id="slot-status" aria-live="polite">Appuyez sur le bouton pour lancer les rouleaux.</p>
+        </div>
+
+        <div class="jackpot-actions">
+          <button class="btn-primary jackpot-spin-btn" id="spin-btn" type="button">🎰 Lancer la machine</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Victoire Jackpot (7 7 7) -->
+  <div class="modal-backdrop win-backdrop" id="jackpot-win-modal" role="alertdialog" aria-modal="true" aria-labelledby="win-title" aria-hidden="true">
+    <div class="modal-card win-card">
+      <button class="modal-close" id="win-close" type="button" aria-label="Fermer le message de victoire">✕</button>
+      <div class="modal-body win-body">
+        <div class="win-trophy" aria-hidden="true">🎉 7 · 7 · 7 🎉</div>
+        <span class="room-badge salle2">JACKPOT TEMPOREL</span>
+        <h2 id="win-title">Vous avez remporté les chaussettes GPS !</h2>
+        <p class="modal-desc">
+          Félicitations ! Le prototype <strong>PodiaGuide (2030)</strong> a été débloqué et ajouté à vos souvenirs ancrés.
+        </p>
+        <div class="jackpot-actions">
+          <button class="btn-primary" id="win-see-socks" type="button">Voir la fiche des chaussettes GPS</button>
+          <button class="btn-secondary-pill" id="win-ok-btn" type="button">Continuer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Mentions Légales -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" aria-hidden="true">
+    <div class="modal-card legal-card">
+      <button class="modal-close" id="legal-close" type="button" aria-label="Fermer les mentions légales">✕</button>
+      <div class="modal-body">
+        <div class="modal-top">
+          <span class="modal-year">Informations réglementaires</span>
+          <span class="room-badge salle3">Équipe Shipper</span>
+        </div>
+        <h2 id="legal-title">Mentions légales</h2>
+        <p class="modal-desc">Dernière mise à jour : décembre 2026 — Projet réalisé dans le cadre de la Nuit de l'Info 2026.</p>
+
+        <div class="legal-section">
+          <h3>1. Éditeur du site</h3>
+          <p>
+            Le site <strong>Musée 2046</strong> est édité par l'<strong>Équipe Shipper</strong>, dans le cadre de la Nuit de l'Info 2026.<br>
+            Contact : <a href="mailto:matteo.tueux@etu.univ-littoral.fr"><strong>matteo.tueux@etu.univ-littoral.fr</strong></a>.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h3>2. Hébergement</h3>
+          <p>
+            Ce site est hébergé par <strong>GitHub</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, États-Unis — <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a>).
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h3>3. Propriété intellectuelle &amp; nature prospective des contenus</h3>
+          <p>
+            L'ensemble des textes, interfaces, codes sources, créations graphiques et concepts présentés sur ce site
+            sont protégés par le droit de la propriété intellectuelle, sauf mention contraire ou droits appartenant à leurs auteurs respectifs.
+            Les inventions datées de 2026 à 2046 relèvent d'une démarche prospective, pédagogique et créative propre à l'événement.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h3>4. Données personnelles, stockage local &amp; audio</h3>
+          <p>
+            Ce site ne dépose pas de cookie publicitaire ni de traceur tiers à des fins commerciales.
+            Vos préférences (thème clair/sombre/auto, volume du son d'ambiance, réduction des animations) et les souvenirs
+            ancrés sont enregistrés localement dans votre navigateur via <code>localStorage</code> et restent sous votre contrôle
+            (réinitialisables à tout moment dans les <strong>Paramètres</strong>).<br>
+            La synthèse vocale (« Écouter la fiche ») utilise l'API native du navigateur (<code>SpeechSynthesis</code>) et le son d'ambiance
+            est généré localement via la <code>Web Audio API</code>, sans envoi de données vers un serveur externe.
+          </p>
+        </div>
+
+        <div class="legal-section legal-last">
+          <h3>5. Responsabilité &amp; contact</h3>
+          <p>
+            L'Équipe Shipper s'efforce de fournir des informations exactes et accessibles mais ne saurait être tenue responsable
+            d'interruptions temporaires de service ou d'incompatibilités liées au navigateur ou à l'appareil utilisé.
+            Pour toute question ou demande relative au site, vous pouvez écrire à <a href="mailto:matteo.tueux@etu.univ-littoral.fr"><strong>matteo.tueux@etu.univ-littoral.fr</strong></a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Paramètres -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
+    <div class="modal-card settings-card">
+      <button class="modal-close" id="settings-close" type="button" aria-label="Fermer les paramètres">✕</button>
+      <div class="modal-body">
+        <div class="modal-top">
+          <span class="modal-year">Personnalisation</span>
+          <span class="room-badge salle3">Musée 2046</span>
+        </div>
+        <h2 id="settings-title">Paramètres de visite</h2>
+        <p class="modal-desc">Ajustez l'apparence, l'ambiance sonore et le confort de navigation.</p>
+
+        <!-- Thème -->
+        <div class="setting-block">
+          <div class="setting-label-row">
+            <strong>Apparence</strong>
+            <span class="setting-hint" id="theme-status">Clair</span>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Choix du thème">
+            <button class="seg-btn" type="button" data-theme-choice="light">☀️ Clair</button>
+            <button class="seg-btn" type="button" data-theme-choice="dark">🌙 Sombre</button>
+            <button class="seg-btn" type="button" data-theme-choice="auto">💻 Auto</button>
+          </div>
+        </div>
+
+        <!-- Son d'ambiance -->
+        <div class="setting-block">
+          <div class="setting-toggle-row">
+            <div>
+              <strong>Son d'ambiance temporel</strong>
+              <p class="setting-sub">Nappe sonore douce en arrière-plan pendant la visite</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="ambient-toggle">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="volume-row">
+            <label for="ambient-volume">Volume : <strong id="volume-value">35%</strong></label>
+            <input type="range" id="ambient-volume" min="0" max="100" value="35">
+          </div>
+        </div>
+
+        <!-- Animations réduites -->
+        <div class="setting-block">
+          <div class="setting-toggle-row">
+            <div>
+              <strong>Réduire les animations</strong>
+              <p class="setting-sub">Désactive les mouvements fluides et les orbes flottants</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="reduce-motion-toggle">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Réinitialisation des souvenirs -->
+        <div class="setting-block setting-danger-zone">
+          <div>
+            <strong>Souvenirs ancrés</strong>
+            <p class="setting-sub">Effacer les inventions enregistrées dans ce navigateur</p>
+          </div>
+          <button class="btn-danger-outline" id="reset-memories-btn" type="button">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Quick Look Apple avec affichage adaptatif -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">✕</button>
+
+      <div class="modal-media" id="modal-media"></div>
+
+      <div class="modal-body">
+        <div class="modal-top">
+          <span class="modal-year" id="modal-year"></span>
+          <span class="room-badge" id="modal-room"></span>
+          <span class="modal-mode-badge" id="modal-mode-badge" hidden></span>
+        </div>
+        <h2 id="modal-title"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <div id="modal-details"></div>
+
+        <div class="modal-impact">
+          <strong>Ce que ça change en 2046 :</strong>
+          <span id="modal-impact"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-primary" id="modal-save" type="button">Ancrer ce souvenir</button>
+          <button class="btn-secondary-pill" id="modal-audio" type="button">🔊 Écouter la fiche</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const inventions = [
+      {
+        id: "nuit-info-2026",
+        year: "2026",
+        title: "L'Archipel de la Nuit de l'Info",
+        room: "salle3",
+        roomLabel: "Salle 03 · Numérique",
+        image: "images/nuit-de-l-info-2026.jpg",
+        summary: "Un réseau d'outils libres et ultra-légers créés par des étudiants pour rendre le web accessible à tous.",
+        impact: "Base des standards publics d'accessibilité et de sobriété numérique utilisés en 2046."
+      },
+      {
+        id: "crispr-2028",
+        year: "2028",
+        title: "Les Bio-Ciseaux « Neo-CRISPR »",
+        room: "salle4",
+        roomLabel: "Salle 04 · Santé & Espace",
+        image: "images/neo-crispr-2028.jpg",
+        summary: "Une évolution précise des ciseaux génétiques permettant de réparer des cellules malades sur mesure.",
+        impact: "Permet de soigner durablement plusieurs maladies héréditaires sans traitement lourd."
+      },
+      {
+        id: "beton-mycelium-2029",
+        year: "2029",
+        title: "Le Béton à Mycélium Auto-Réparateur",
+        room: "salle1",
+        roomLabel: "Salle 01 · Climat",
+        image: "images/beton-mycelium-2029.jpg",
+        summary: "Un matériau de construction intégrant des spores de champignons qui rebouchent les fissures dès qu'il pleut.",
+        impact: "Triple la durée de vie des bâtiments et réduit de moitié les déchets du chantier."
+      },
+      {
+        id: "chaussettes-gps-2030",
+        year: "2030",
+        title: "Les Chaussettes GPS Tactiles « PodiaGuide »",
+        room: "salle2",
+        roomLabel: "Salle 02 · Quotidien",
+        image: "images/podiaguide-2030.jpg",
+        summary: "Des chaussettes équipées de petits vibreurs amovibles qui indiquent la direction sous le pied, sans écran ni écouteurs.",
+        impact: "Offre une navigation piétonne intuitive aux personnes malvoyantes tout en gardant les mains et les oreilles libres.",
+        detailType: "simple",
+        simpleGuide: {
+          badge: "Fiche Produit · Lecture Simple",
+          intro: "Pensées pour se déplacer naturellement sans regarder son téléphone :",
+          points: [
+            {
+              icon: "👣",
+              title: "Guidage par vibrations douces",
+              text: "Une légère pulsation à gauche ou à droite sous la plante du pied indique quand tourner, et deux pulsations signalent l'arrivée."
+            },
+            {
+              icon: "🧲",
+              title: "Pastilles magnétiques amovibles",
+              text: "Les 6 micro-vibreurs se clipsent sur la chaussette en 2 secondes et se retirent avant le passage en machine à laver (30 °C)."
+            },
+            {
+              icon: "🔋",
+              title: "7 jours d'autonomie",
+              text: "Rechargées en 30 minutes sur un petit galet sans fil, elles fonctionnent en Bluetooth basse consommation avec n'importe quel GPS."
+            }
+          ]
+        }
+      },
+      {
+        id: "lunettes-lsf-2034",
+        year: "2034",
+        title: "Les Lunettes de Traduction en Langue des Signes",
+        room: "salle3",
+        roomLabel: "Salle 03 · Numérique",
+        image: "images/lunettes-lsf-2034.jpg",
+        summary: "Des lunettes légères qui traduisent en temps réel la langue des signes en texte et vice-versa.",
+        impact: "Facilite les échanges spontanés entre personnes sourdes et entendantes dans tous les lieux publics."
+      },
+      {
+        id: "velo-lave-linge-2036",
+        year: "2036",
+        title: "Le Vélo-Lave-Linge Mécanique",
+        room: "salle2",
+        roomLabel: "Salle 02 · Quotidien",
+        image: "images/velo-lave-linge-2036.jpg",
+        summary: "Un tambour de machine à laver couplé à un vélo d'appartement : 15 minutes de pédalage suffisent pour laver et essorer.",
+        impact: "Équipe les résidences étudiantes et les laveries de quartier sans consommer d'électricité réseau.",
+        detailType: "technical",
+        technicalSpecs: {
+          badge: "Fiche Technique · Ingénierie",
+          subtitle: "Architecture cinétique directe à double démultiplication",
+          specs: [
+            { label: "Transmission", value: "Courroie crantée carbone · Ratio 1:6 (lavage) / 1:14 (essorage)" },
+            { label: "Capacité du tambour", value: "4,5 kg de linge sec · Cuve polycarbonate 38 L étanche IPX8" },
+            { label: "Vitesse de rotation", value: "65 tr/min en brassage · Jusqu'à 950 tr/min en essorage" },
+            { label: "Consommation d'eau", value: "18 L par cycle complet avec pré-filtration par gravité" },
+            { label: "Puissance humaine", value: "120 W moyens (cadence 70 rpm) · Volant d'inertie 4,2 kg" },
+            { label: "Châssis & Masse", value: "Alliage aluminium recyclé monobloc · 29 kg à vide" }
+          ],
+          architectureNote: "Un sélecteur mécanique au guidon bascule l'embrayage centrifuge entre le mode brassage bidirectionnel (10 min) et la surmultiplication d'essorage (5 min), tandis qu'une micro-dynamo alimente uniquement l'écran de contrôle de cycle."
+        }
+      },
+      {
+        id: "arbres-centrales-2041",
+        year: "2041",
+        title: "Les Arbres-Centrales « Photosynthèse »",
+        room: "salle1",
+        roomLabel: "Salle 01 · Climat",
+        image: "images/arbres-centrales-2041.jpg",
+        summary: "Des structures inspirées des feuilles d'arbres qui captent le CO₂ urbain pour produire de l'oxygène et de l'hydrogène propre.",
+        impact: "Assainit l'air des centres-villes tout en alimentant les bus et navettes locales."
+      },
+      {
+        id: "ascenseur-lunaire-2046",
+        year: "2046",
+        title: "L'Ascenseur Orbital Lunaire « Séléné-1 »",
+        room: "salle4",
+        roomLabel: "Salle 04 · Santé & Espace",
+        image: "images/selene-1-2046.jpg",
+        summary: "Un câble en nanotubes de carbone reliant la Lune à son orbite pour transporter des matériaux sans fusée.",
+        impact: "Permet d'assembler en orbite des centrales solaires propres pour alimenter la Terre."
+      }
+    ];
+
+    const defaultSettings = {
+      theme: "light", // "light" | "dark" | "auto"
+      ambientSound: false,
+      volume: 35,
+      reduceMotion: false
+    };
+
+    const settings = { ...defaultSettings, ...JSON.parse(localStorage.getItem("musee2046_settings") || "{}") };
+    const savedIds = new Set(JSON.parse(localStorage.getItem("musee2046_saved") || "[]"));
+    let currentFilter = "all";
+    let activeItem = null;
+
+    const timelineContainer = document.getElementById("timeline-items");
+    const arrowTimeline = document.getElementById("arrow-timeline");
+    const arrowProgress = document.getElementById("arrow-progress");
+    const arrowTip = document.getElementById("arrow-tip");
+    const scrollProgress = document.getElementById("scroll-progress");
+    const modal = document.getElementById("modal");
+    const modalCard = document.getElementById("modal-card");
+    const settingsModal = document.getElementById("settings-modal");
+    const legalModal = document.getElementById("legal-modal");
+    const jackpotModal = document.getElementById("jackpot-modal");
+    const jackpotWinModal = document.getElementById("jackpot-win-modal");
+
+    /* --- Synthétiseur de son d'ambiance en fond (Web Audio API) --- */
+    const ambientAudio = {
+      ctx: null,
+      masterGain: null,
+      lfo: null,
+      isRunning: false,
+
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.0001;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 520;
+
+        const freqs = [146.83, 220.00, 369.99, 659.25];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const oscGain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.value = f;
+          osc.detune.value = (idx - 1.5) * 4;
+          oscGain.gain.value = idx === 0 ? 0.22 : 0.1 / (idx + 1);
+
+          osc.connect(oscGain);
+          oscGain.connect(filter);
+          osc.start();
+        });
+
+        this.lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        this.lfo.frequency.value = 0.08;
+        lfoGain.gain.value = 180;
+        this.lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+        this.lfo.start();
+
+        filter.connect(this.masterGain);
+        this.masterGain.connect(this.ctx.destination);
+      },
+
+      async start(volumePercent) {
+        this.init();
+        if (!this.ctx) return;
+        if (this.ctx.state === "suspended") {
+          await this.ctx.resume();
+        }
+        const targetGain = Math.max(0.0001, (volumePercent / 100) * 0.22);
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.exponentialRampToValueAtTime(targetGain, now + 0.8);
+        this.isRunning = true;
+      },
+
+      setVolume(volumePercent) {
+        if (!this.ctx || !this.masterGain || !this.isRunning) return;
+        const targetGain = Math.max(0.0001, (volumePercent / 100) * 0.22);
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.setTargetAtTime(targetGain, now, 0.08);
+      },
+
+      stop() {
+        if (!this.ctx || !this.masterGain || !this.isRunning) return;
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+        this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+        this.isRunning = false;
+      }
+    };
+
+    /* --- Pluie de confettis plein écran --- */
+    const confettiSystem = {
+      canvas: document.getElementById("confetti-canvas"),
+      ctx: null,
+      particles: [],
+      animId: null,
+
+      launch() {
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext("2d");
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+
+        const colors = ["#0071e3", "#5ac8fa", "#ffcc00", "#ff3b30", "#34c759", "#af52de", "#ff9500"];
+        this.particles = Array.from({ length: 180 }, () => ({
+          x: Math.random() * this.canvas.width,
+          y: Math.random() * -this.canvas.height,
+          w: 7 + Math.random() * 8,
+          h: 10 + Math.random() * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.5 + Math.random() * 4.5,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.16,
+          wobble: Math.random() * 10
+        }));
+
+        if (this.animId) cancelAnimationFrame(this.animId);
+        const startTime = performance.now();
+
+        const step = now => {
+          const elapsed = now - startTime;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+          this.particles.forEach(p => {
+            p.wobble += 0.06;
+            p.x += p.vx + Math.sin(p.wobble) * 0.9;
+            p.y += p.vy;
+            p.angle += p.vAngle;
+
+            if (elapsed < 4500 && p.y > this.canvas.height + 20) {
+              p.y = -20;
+              p.x = Math.random() * this.canvas.width;
+            }
+
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate(p.angle);
+            this.ctx.fillStyle = p.color;
+            this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            this.ctx.restore();
+          });
+
+          const anyVisible = this.particles.some(p => p.y <= this.canvas.height + 30);
+          if (elapsed < 4500 || anyVisible) {
+            this.animId = requestAnimationFrame(step);
+          } else {
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+            this.animId = null;
+          }
+        };
+
+        this.animId = requestAnimationFrame(step);
+      }
+    };
+
+    window.addEventListener("resize", () => {
+      if (confettiSystem.canvas) {
+        confettiSystem.canvas.width = window.innerWidth;
+        confettiSystem.canvas.height = window.innerHeight;
+      }
+    });
+
+    /* --- Logique de la Slot Machine (Jackpot) --- */
+    const slotSymbols = ["7", "🧦", "🚀", "🌱", "🧬", "🚲"];
+    let isSpinning = false;
+
+    function openJackpotModal() {
+      jackpotModal.classList.add("open");
+      jackpotModal.setAttribute("aria-hidden", "false");
+      document.getElementById("spin-btn").focus();
+    }
+
+    function closeJackpotModal() {
+      jackpotModal.classList.remove("open");
+      jackpotModal.setAttribute("aria-hidden", "true");
+    }
+
+    function openJackpotWinModal() {
+      savedIds.add("chaussettes-gps-2030");
+      localStorage.setItem("musee2046_saved", JSON.stringify([...savedIds]));
+      updateMemoryBar();
+      renderTimeline();
+
+      confettiSystem.launch();
+      jackpotWinModal.classList.add("open");
+      jackpotWinModal.setAttribute("aria-hidden", "false");
+      document.getElementById("win-ok-btn").focus();
+    }
+
+    function closeJackpotWinModal() {
+      jackpotWinModal.classList.remove("open");
+      jackpotWinModal.setAttribute("aria-hidden", "true");
+    }
+
+    function spinSlotMachine() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const spinBtn = document.getElementById("spin-btn");
+      const statusEl = document.getElementById("slot-status");
+      const reels = [
+        document.getElementById("reel-0"),
+        document.getElementById("reel-1"),
+        document.getElementById("reel-2")
+      ];
+
+      spinBtn.disabled = true;
+      statusEl.textContent = "Les rouleaux tournent...";
+      statusEl.classList.remove("is-jackpot");
+
+      const hitJackpot = Math.random() < 0.34;
+      const otherSymbols = ["🧦", "🚀", "🌱", "🧬", "🚲"];
+      const reelPool = ["7", "7", "7", "🧦", "🚀", "🌱", "🧬", "🚲"];
+
+      let targets;
+      if (hitJackpot) {
+        targets = ["7", "7", "7"];
+      } else {
+        targets = [
+          reelPool[Math.floor(Math.random() * reelPool.length)],
+          reelPool[Math.floor(Math.random() * reelPool.length)],
+          reelPool[Math.floor(Math.random() * reelPool.length)]
+        ];
+        if (targets[0] === "7" && targets[1] === "7" && targets[2] === "7") {
+          targets[2] = otherSymbols[Math.floor(Math.random() * otherSymbols.length)];
+        }
+      }
+
+      const stopDelays = [900, 1450, 2000];
+
+      reels.forEach((reel, idx) => {
+        reel.classList.remove("is-seven");
+        reel.classList.add("is-spinning");
+
+        const interval = setInterval(() => {
+          const randSym = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+          reel.firstElementChild.textContent = randSym;
+        }, 75);
+
+        setTimeout(() => {
+          clearInterval(interval);
+          reel.classList.remove("is-spinning");
+          const finalSymbol = targets[idx];
+          reel.firstElementChild.textContent = finalSymbol;
+          if (finalSymbol === "7") {
+            reel.classList.add("is-seven");
+          }
+
+          if (idx === reels.length - 1) {
+            isSpinning = false;
+            spinBtn.disabled = false;
+
+            if (targets[0] === "7" && targets[1] === "7" && targets[2] === "7") {
+              statusEl.textContent = "JACKPOT 7 · 7 · 7 ! Vous avez remporté les chaussettes GPS !";
+              statusEl.classList.add("is-jackpot");
+              setTimeout(() => {
+                openJackpotWinModal();
+              }, 350);
+            } else {
+              statusEl.textContent = `Résultat : ${targets.join(" · ")} — Retentez votre chance pour aligner 7 · 7 · 7 !`;
+            }
+          }
+        }, stopDelays[idx]);
+      });
+    }
+
+    function saveSettings() {
+      localStorage.setItem("musee2046_settings", JSON.stringify(settings));
+    }
+
+    function resolveTheme() {
+      if (settings.theme === "dark") return "dark";
+      if (settings.theme === "light") return "light";
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    function updateThemeToggleButton(effectiveTheme) {
+      const btn = document.getElementById("theme-toggle-btn");
+      if (!btn) return;
+      if (effectiveTheme === "dark") {
+        btn.textContent = "☀️ Mode clair";
+        btn.setAttribute("aria-label", "Passer en mode clair");
+      } else {
+        btn.textContent = "🌙 Mode sombre";
+        btn.setAttribute("aria-label", "Passer en mode sombre");
+      }
+    }
+
+    function applySettings() {
+      const effectiveTheme = resolveTheme();
+      document.documentElement.dataset.theme = effectiveTheme;
+      document.documentElement.classList.toggle("reduced-motion", Boolean(settings.reduceMotion));
+
+      document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themeChoice === settings.theme);
+      });
+
+      const statusMap = {
+        light: "Clair",
+        dark: "Sombre",
+        auto: `Auto (${effectiveTheme === "dark" ? "Sombre" : "Clair"})`
+      };
+      document.getElementById("theme-status").textContent = statusMap[settings.theme];
+      updateThemeToggleButton(effectiveTheme);
+
+      document.getElementById("ambient-toggle").checked = Boolean(settings.ambientSound);
+      document.getElementById("ambient-volume").value = settings.volume;
+      document.getElementById("volume-value").textContent = `${settings.volume}%`;
+      document.getElementById("reduce-motion-toggle").checked = Boolean(settings.reduceMotion);
+
+      if (settings.ambientSound) {
+        ambientAudio.start(settings.volume);
+      } else {
+        ambientAudio.stop();
+      }
+    }
+
+    function updateMemoryBar() {
+      const count = savedIds.size;
+      const total = inventions.length;
+      document.getElementById("memory-count").textContent = `${count} / ${total}`;
+      document.getElementById("memory-fill").style.width = `${(count / total) * 100}%`;
+    }
+
+    function createMediaMarkup(item) {
+      if (item.image) {
+        return `<img src="${item.image}" alt="${item.title}" loading="lazy">`;
+      }
+      return `
+        <div class="media-placeholder">
+          <span class="placeholder-icon">＋</span>
+          <span>Image à ajouter (${item.year})</span>
+        </div>
+      `;
+    }
+
+    function renderCustomDetails(item) {
+      const container = document.getElementById("modal-details");
+      const modeBadge = document.getElementById("modal-mode-badge");
+      modalCard.classList.remove("is-simple", "is-technical");
+
+      if (item.detailType === "simple" && item.simpleGuide) {
+        modalCard.classList.add("is-simple");
+        modeBadge.hidden = false;
+        modeBadge.className = "modal-mode-badge simple";
+        modeBadge.textContent = item.simpleGuide.badge;
+
+        container.innerHTML = `
+          <div class="simple-spec-box">
+            <p class="simple-spec-intro">${item.simpleGuide.intro}</p>
+            <div class="simple-spec-list">
+              ${item.simpleGuide.points.map(pt => `
+                <div class="simple-spec-item">
+                  <span class="simple-spec-icon" aria-hidden="true">${pt.icon}</span>
+                  <div>
+                    <h4>${pt.title}</h4>
+                    <p>${pt.text}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (item.detailType === "technical" && item.technicalSpecs) {
+        modalCard.classList.add("is-technical");
+        modeBadge.hidden = false;
+        modeBadge.className = "modal-mode-badge technical";
+        modeBadge.textContent = item.technicalSpecs.badge;
+
+        container.innerHTML = `
+          <div class="tech-spec-box">
+            <div class="tech-spec-header">
+              <span class="tech-spec-label">SPÉCIFICATIONS TECHNIQUES</span>
+              <span class="tech-spec-sub">${item.technicalSpecs.subtitle}</span>
+            </div>
+            <div class="tech-spec-grid">
+              ${item.technicalSpecs.specs.map(spec => `
+                <div class="tech-spec-cell">
+                  <span class="tech-cell-key">${spec.label}</span>
+                  <span class="tech-cell-val">${spec.value}</span>
+                </div>
+              `).join("")}
+            </div>
+            <p class="tech-spec-note">${item.technicalSpecs.architectureNote}</p>
+          </div>
+        `;
+      } else {
+        modeBadge.hidden = true;
+        container.innerHTML = "";
+      }
+    }
+
+    function renderTimeline() {
+      timelineContainer.innerHTML = "";
+      const list = inventions.filter(item => currentFilter === "all" || item.room === currentFilter);
+
+      list.forEach((item, index) => {
+        const isSaved = savedIds.has(item.id);
+        const side = index % 2 === 0 ? "left" : "right";
+
+        let extraTag = "";
+        if (item.detailType === "simple") {
+          extraTag = '<span class="spec-tag simple">Fiche simple</span>';
+        } else if (item.detailType === "technical") {
+          extraTag = '<span class="spec-tag technical">Fiche technique</span>';
+        }
+
+        const row = document.createElement("article");
+        row.className = `timeline-row ${side}`;
+        row.innerHTML = `
+          <div class="timeline-node" aria-hidden="true">
+            <span class="node-dot"></span>
+          </div>
+
+          <div class="timeline-card" tabindex="0" role="button" aria-label="Découvrir ${item.title} (${item.year})">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-media">
+              ${createMediaMarkup(item)}
+              <span class="year-pill">${item.year}</span>
+            </div>
+
+            <div class="card-content">
+              <div class="card-meta">
+                <span class="room-badge ${item.room}">${item.roomLabel}</span>
+                <div class="card-badges-right">
+                  ${extraTag}
+                  ${isSaved ? '<span class="saved-badge">✓ Ancré</span>' : ''}
+                </div>
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.summary}</p>
+              <span class="card-cta">Voir la fiche ›</span>
+            </div>
+          </div>
+        `;
+
+        const card = row.querySelector(".timeline-card");
+        const glow = row.querySelector(".card-glow");
+
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          glow.style.setProperty("--mx", `${x}px`);
+          glow.style.setProperty("--my", `${y}px`);
+        });
+
+        card.addEventListener("click", () => openModal(item));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(item);
+          }
+        });
+
+        timelineContainer.appendChild(row);
+      });
+
+      observeRows();
+      updateScrollEffects();
+    }
+
+    function observeRows() {
+      const rows = document.querySelectorAll(".timeline-row");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      }, { threshold: 0.16 });
+
+      rows.forEach(row => observer.observe(row));
+    }
+
+    function initSectionReveals() {
+      const items = document.querySelectorAll(".reveal-on-scroll");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.forEach(el => observer.observe(el));
+    }
+
+    function updateScrollEffects() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pageRatio = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+      scrollProgress.style.transform = `scaleX(${pageRatio})`;
+
+      const rect = arrowTimeline.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const start = windowHeight * 0.65;
+      const totalHeight = rect.height - 60;
+
+      if (totalHeight <= 0) return;
+
+      const scrolled = Math.min(Math.max(start - rect.top, 0), totalHeight);
+      const ratio = scrolled / totalHeight;
+
+      arrowProgress.style.height = `${scrolled}px`;
+      arrowTip.classList.toggle("is-reached", ratio >= 0.94);
+
+      document.querySelectorAll(".timeline-row").forEach(row => {
+        const rowTop = row.getBoundingClientRect().top;
+        row.classList.toggle("is-active", rowTop < windowHeight * 0.65);
+      });
+    }
+
+    function openModal(item) {
+      activeItem = item;
+      document.getElementById("modal-year").textContent = `Année ${item.year}`;
+      const roomEl = document.getElementById("modal-room");
+      roomEl.textContent = item.roomLabel;
+      roomEl.className = `room-badge ${item.room}`;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.summary;
+      document.getElementById("modal-impact").textContent = item.impact;
+      document.getElementById("modal-media").innerHTML = createMediaMarkup(item);
+
+      renderCustomDetails(item);
+      updateSaveButton();
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.getElementById("modal-close").focus();
+    }
+
+    function closeModal() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function openSettingsModal() {
+      applySettings();
+      settingsModal.classList.add("open");
+      settingsModal.setAttribute("aria-hidden", "false");
+      document.getElementById("settings-close").focus();
+    }
+
+    function closeSettingsModal() {
+      settingsModal.classList.remove("open");
+      settingsModal.setAttribute("aria-hidden", "true");
+    }
+
+    function openLegalModal() {
+      legalModal.classList.add("open");
+      legalModal.setAttribute("aria-hidden", "false");
+      document.getElementById("legal-close").focus();
+    }
+
+    function closeLegalModal() {
+      legalModal.classList.remove("open");
+      legalModal.setAttribute("aria-hidden", "true");
+    }
+
+    function updateSaveButton() {
+      if (!activeItem) return;
+      const btn = document.getElementById("modal-save");
+      const isSaved = savedIds.has(activeItem.id);
+      btn.textContent = isSaved ? "✓ Souvenir ancré" : "Ancrer ce souvenir";
+      btn.classList.toggle("is-saved", isSaved);
+    }
+
+    // Bouton rapide mode sombre / clair dans la barre de navigation
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const nextTheme = resolveTheme() === "dark" ? "light" : "dark";
+      settings.theme = nextTheme;
+      saveSettings();
+      applySettings();
+    });
+
+    // Événements Jackpot / Slot machine
+    document.getElementById("open-jackpot").addEventListener("click", openJackpotModal);
+    document.getElementById("jackpot-close").addEventListener("click", closeJackpotModal);
+    jackpotModal.addEventListener("click", e => {
+      if (e.target === jackpotModal) closeJackpotModal();
+    });
+
+    document.getElementById("spin-btn").addEventListener("click", spinSlotMachine);
+
+    document.getElementById("win-close").addEventListener("click", closeJackpotWinModal);
+    document.getElementById("win-ok-btn").addEventListener("click", closeJackpotWinModal);
+    jackpotWinModal.addEventListener("click", e => {
+      if (e.target === jackpotWinModal) closeJackpotWinModal();
+    });
+
+    document.getElementById("win-see-socks").addEventListener("click", () => {
+      closeJackpotWinModal();
+      closeJackpotModal();
+      const socksItem = inventions.find(i => i.id === "chaussettes-gps-2030");
+      if (socksItem) openModal(socksItem);
+    });
+
+    // Événements Mentions légales
+    document.getElementById("open-legal").addEventListener("click", openLegalModal);
+    document.getElementById("legal-close").addEventListener("click", closeLegalModal);
+    legalModal.addEventListener("click", e => {
+      if (e.target === legalModal) closeLegalModal();
+    });
+
+    // Événements Paramètres
+    document.getElementById("open-settings").addEventListener("click", openSettingsModal);
+    document.getElementById("settings-close").addEventListener("click", closeSettingsModal);
+    settingsModal.addEventListener("click", e => {
+      if (e.target === settingsModal) closeSettingsModal();
+    });
+
+    document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        settings.theme = btn.dataset.themeChoice;
+        saveSettings();
+        applySettings();
+      });
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        if (settings.theme === "auto") applySettings();
+      });
+    }
+
+    document.getElementById("ambient-toggle").addEventListener("change", e => {
+      settings.ambientSound = e.target.checked;
+      saveSettings();
+      if (settings.ambientSound) {
+        ambientAudio.start(settings.volume);
+      } else {
+        ambientAudio.stop();
+      }
+    });
+
+    document.getElementById("ambient-volume").addEventListener("input", e => {
+      settings.volume = Number(e.target.value);
+      document.getElementById("volume-value").textContent = `${settings.volume}%`;
+      saveSettings();
+      ambientAudio.setVolume(settings.volume);
+    });
+
+    document.getElementById("reduce-motion-toggle").addEventListener("change", e => {
+      settings.reduceMotion = e.target.checked;
+      saveSettings();
+      applySettings();
+    });
+
+    document.getElementById("reset-memories-btn").addEventListener("click", () => {
+      savedIds.clear();
+      localStorage.removeItem("musee2046_saved");
+      updateMemoryBar();
+      updateSaveButton();
+      renderTimeline();
+    });
+
+    // Événements Modale Invention
+    document.getElementById("modal-save").addEventListener("click", () => {
+      if (!activeItem) return;
+      if (savedIds.has(activeItem.id)) {
+        savedIds.delete(activeItem.id);
+      } else {
+        savedIds.add(activeItem.id);
+      }
+      localStorage.setItem("musee2046_saved", JSON.stringify([...savedIds]));
+      updateSaveButton();
+      updateMemoryBar();
+      renderTimeline();
+    });
+
+    document.getElementById("modal-audio").addEventListener("click", () => {
+      if (!activeItem || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      let extraAudio = "";
+      if (activeItem.detailType === "simple" && activeItem.simpleGuide) {
+        extraAudio = activeItem.simpleGuide.points.map(p => `${p.title} : ${p.text}`).join(" ");
+      } else if (activeItem.detailType === "technical" && activeItem.technicalSpecs) {
+        extraAudio = activeItem.technicalSpecs.specs.map(s => `${s.label} : ${s.value}.`).join(" ") + " " + activeItem.technicalSpecs.architectureNote;
+      }
+
+      const text = `${activeItem.year}. ${activeItem.title}. ${activeItem.summary} ${extraAudio} Ce que ça change en 2046 : ${activeItem.impact}`;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "fr-FR";
+      window.speechSynthesis.speak(utterance);
+    });
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTimeline();
+      });
+    });
+
+    document.querySelectorAll(".room-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const room = card.dataset.room;
+        currentFilter = room;
+        document.querySelectorAll(".filter-pill").forEach(b => {
+          b.classList.toggle("active", b.dataset.filter === room);
+        });
+        renderTimeline();
+        document.getElementById("inventions").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeSettingsModal();
+        closeLegalModal();
+        closeJackpotModal();
+        closeJackpotWinModal();
+      }
+    });
+    window.addEventListener("scroll", updateScrollEffects, { passive: true });
+    window.addEventListener("resize", updateScrollEffects);
+
+    applySettings();
+    initSectionReveals();
+    updateMemoryBar();
+    renderTimeline();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cyber Escape Challenge du Musée 2046 : un pirate a chiffré l'archive des souvenirs. Résolvez les énigmes de cybersécurité pour la sauver.">
+  <title>Cyber Escape — Opération Mnémosyne · Musée 2046</title>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("musee2046_settings") || "{}");
+        var t = s.theme === "dark" || (s.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        if (s.reduceMotion) document.documentElement.classList.add("reduced-motion");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="escape.css">
+</head>
+<body class="cx-body">
+
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html#accueil" class="nav-logo" aria-label="Musée 2046 — Accueil">
+        <img src="images/logo.jpg" alt="Logo TEMPO — Musée 2046" class="nav-logo-img">
+        <span>Musée 2046</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html#accueil">Accueil</a>
+        <a href="index.html#inventions">Les inventions</a>
+        <a href="index.html#salles">Les 4 salles</a>
+        <a href="escape.html" aria-current="page" class="is-current">Cyber Escape</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="nav-icon-btn cx-back" href="index.html">← <span class="cx-back-label">Retour au musée</span></a>
+        <button class="nav-theme-btn" id="theme-toggle-btn" type="button" aria-label="Changer de thème">🌙 Mode sombre</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="cx-main">
+
+    <!-- ===== Briefing ===== -->
+    <section class="cx-hero">
+      <div class="container cx-hero-inner">
+        <span class="hero-kicker">Incident #2046-0303 · Archive Mnémosyne</span>
+        <h1 class="cx-title" data-text="Opération Mnémosyne">Opération Mnémosyne</h1>
+        <p class="cx-lead">
+          Les souvenirs du voyageur temporel sont conservés dans <strong>MNÉMOSYNE</strong>, l'archive numérique du musée.
+          Cette nuit, un individu signant <em>« l'Effaceur »</em> a verrouillé la base : sans la clé maîtresse, les fiches risquent de disparaître.
+        </p>
+        <p class="cx-lead">
+          En tant que technicien de garde, explorez les salles pour réunir des <strong>fragments de clé</strong>.
+          <strong>3 fragments sur 5</strong> suffisent pour ouvrir le coffre, dans l'ordre de votre choix.
+        </p>
+
+        <div class="cx-status" aria-live="polite">
+          <div class="cx-stat"><span>Fragments</span><strong id="cx-frags">0 / 5</strong></div>
+          <div class="cx-stat"><span>Indices utilisés</span><strong id="cx-hints">0</strong></div>
+          <div class="cx-stat"><span>Chrono</span><strong id="cx-time">00:00</strong></div>
+          <button class="cx-btn cx-btn-ghost" id="cx-reset" type="button">↺ Réinitialiser</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Carte de mission ===== -->
+    <section class="cx-map-section" aria-labelledby="cx-map-title">
+      <div class="container">
+        <div class="cx-section-head">
+          <span class="eyebrow">Parcours d'intervention</span>
+          <h2 id="cx-map-title" class="cx-h2">Carte des salles</h2>
+        </div>
+        <div class="cx-map" id="cx-map">
+          <svg id="cx-tree" viewBox="0 0 1000 650" role="group" aria-label="Arbre de mission : briefing, cinq branches, coffre final"></svg>
+        </div>
+        <ul class="cx-legend" aria-hidden="true">
+          <li><i class="lg-locked"></i>Verrouillé</li>
+          <li><i class="lg-open"></i>Disponible</li>
+          <li><i class="lg-solved"></i>Résolu</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Console de l'énigme sélectionnée ===== -->
+    <section class="cx-console-section">
+      <div class="container">
+        <div class="cx-console" id="cx-console" tabindex="-1">
+          <div class="cx-console-bar">
+            <span class="cx-lights"><i></i><i></i><i></i></span>
+            <span id="cx-console-title">mnemosyne — poste d'analyse</span>
+          </div>
+          <div class="cx-console-body" id="cx-panel">
+            <p class="cx-muted">Sélectionnez le nœud <strong>BRIEFING</strong> sur la carte pour démarrer l'intervention.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      [Maintenance — Gérard, 03/03/2046]
+      TODO avant la réouverture : le portail conservateur (Salle 03) lit ENCORE le cookie "role"
+      pour décider des droits d'accès. Rôles connus : visiteur < guide < conservateur.
+      Ne pas oublier de passer le contrôle côté serveur !!
+    -->
+
+    <!-- ===== Victoire ===== -->
+    <div class="cx-win" id="cx-win" role="dialog" aria-modal="true" aria-labelledby="cx-win-title" hidden>
+      <div class="cx-win-card">
+        <div class="cx-win-glyph" aria-hidden="true">🔓</div>
+        <span class="room-badge salle1">ARCHIVE RESTAURÉE</span>
+        <h2 id="cx-win-title">Clé maîtresse validée</h2>
+        <p id="cx-win-msg"></p>
+        <div class="cx-win-stats" id="cx-win-stats"></div>
+        <div class="cx-win-actions">
+          <a class="btn-primary" href="index.html#inventions">Revoir les 8 souvenirs</a>
+          <button class="cx-btn cx-btn-ghost" id="cx-win-close" type="button">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Musée 2046 — Cyber Escape Challenge</span>
+      <div class="footer-links">
+        <a class="footer-link-btn" href="index.html">Retour au musée</a>
+        <span>Nuit de l'Info 2026 · Simulation éducative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="escape.js"></script>
+</body>
+</html>
